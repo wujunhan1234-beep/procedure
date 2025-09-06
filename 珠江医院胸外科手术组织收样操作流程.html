@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>肺专病样本收集流程</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #1a5f7a 0%, #2c3e50 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .manual-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 900px;
+            min-height: 650px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .page {
+            padding: 40px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            min-height: 650px;
+        }
+        
+        .page.active {
+            display: flex;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .page-title {
+            font-size: 2em;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: bold;
+            width: 100%;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+        }
+        
+        .page-content {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+        }
+        
+        .page-img {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            object-fit: contain;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .page-text {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #34495e;
+            text-align: center;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+            margin: 0 20px;
+        }
+        
+        .highlight {
+            background: linear-gradient(120deg, #ff6b6b 0%, #ff8e8e 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .highlight-blue {
+            background: linear-gradient(120deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .highlight-green {
+            background: linear-gradient(120deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .highlight-purple {
+            background: linear-gradient(120deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .highlight-orange {
+            background: linear-gradient(120deg, #e67e22 0%, #f39c12 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .tissue-types {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 10px 0;
+            flex-wrap: wrap;
+        }
+        
+        .tissue-item {
+            background: #e8f4fc;
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: 2px solid #3498db;
+            font-weight: bold;
+        }
+        
+        .step-number {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            margin-top: 30px;
+            padding: 0 20px;
+        }
+        
+        .nav-btn {
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+        }
+        
+        .nav-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .page-indicator {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: rgba(52, 152, 219, 0.9);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .procedure-steps {
+            text-align: left;
+            background: #fffaf0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #f39c12;
+            margin: 10px 0;
+        }
+        
+        .procedure-steps li {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+        
+        .notes-container {
+            text-align: left;
+            background: #fff0f0;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #e74c3c;
+            margin: 10px 0;
+            width: 100%;
+        }
+        
+        .notes-container ol {
+            padding-left: 20px;
+        }
+        
+        .notes-container li {
+            margin: 15px 0;
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .manual-container {
+                min-height: 500px;
+            }
+            
+            .page {
+                padding: 30px 20px;
+                min-height: 500px;
+            }
+            
+            .page-title {
+                font-size: 1.6em;
+            }
+            
+            .page-text {
+                font-size: 1em;
+                padding: 15px;
+                margin: 0 10px;
+            }
+            
+            .tissue-types {
+                gap: 10px;
+            }
+            
+            .tissue-item {
+                padding: 8px 12px;
+                font-size: 0.9em;
+            }
+            
+            .nav-btn {
+                padding: 10px 20px;
+                font-size: 1em;
+            }
+            
+            .procedure-steps {
+                padding: 15px;
+                font-size: 0.9em;
+            }
+            
+            .notes-container {
+                padding: 20px 15px;
+            }
+            
+            .notes-container li {
+                font-size: 1em;
+                margin: 12px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="manual-container">
+        <div class="page-indicator">第 <span id="current-page">1</span> 页 / 共 <span id="total-pages">6</span> 页</div>
+        
+        <!-- 第1页 -->
+        <div class="page active" id="page1">
+            <h2 class="page-title">肺专病样本收集流程</h2>
+            <div class="page-content">
+                <div class="step-number">第一步</div>
+                <img src="https://i.postimg.cc/jjxQPmWq/19f25b79e8fac48690937476fa27b63a.png" 
+                     alt="《生物样本及健康相关信息捐赠者知情同意书》" 
+                     class="page-img">
+                <p class="page-text">
+                    <span class="highlight">管床医生</span>术前签署《生物样本及健康相关信息捐赠者知情同意书》<br>
+                    并一起夹病历夹
+                </p>
+            </div>
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevPage()" disabled>上一页</button>
+                <button class="nav-btn" onclick="nextPage()">下一页</button>
+            </div>
+        </div>
+        
+        <!-- 第2页 -->
+        <div class="page" id="page2">
+            <h2 class="page-title">肺专病样本收集流程</h2>
+            <div class="page-content">
+                <div class="step-number">第二步</div>
+                <img src="https://i.postimg.cc/ZRFLNmHq/1.png" 
+                     alt="组织贮存管示意图" 
+                     class="page-img">
+                <p class="page-text">
+                    <span class="highlight-blue">上台医生</span>上台前到手术室32房对面小房间拿取组织贮存管<br>
+                    拿3管并记下编码，分别存：
+                </p>
+                <div class="tissue-types">
+                    <div class="tissue-item">肿瘤组织 (T)</div>
+                    <div class="tissue-item">癌旁组织 (P)</div>
+                    <div class="tissue-item">正常组织 (N)</div>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevPage()">上一页</button>
+                <button class="nav-btn" onclick="nextPage()">下一页</button>
+            </div>
+        </div>
+        
+        <!-- 第3页 -->
+        <div class="page" id="page3">
+            <h2 class="page-title">肺专病样本收集流程</h2>
+            <div class="page-content">
+                <div class="step-number">第三步</div>
+                <img src="https://i.postimg.cc/DyJ3qYVT/2.png" 
+                     alt="手术取样示意图" 
+                     class="page-img">
+                <div class="page-text">
+                    <p>
+                        <span class="highlight-green">主刀医生</span>手术标本切下后，分别按顺序取正常组织(N)、癌旁(P)和肿瘤(T)。
+                    </p>
+                    <p>
+                        <span class="highlight-purple">本科室跟台护士</span>拿三个贮存管，按照编码由小到大的顺序分别放肿瘤、癌旁、正常组织。
+                    </p>
+                </div>
+                <div class="procedure-steps">
+                    <strong>操作顺序：</strong>
+                    <ol>
+                        <li>主刀医生取样顺序：正常组织(N) → 癌旁组织(P) → 肿瘤组织(T)</li>
+                        <li>跟台护士存放顺序：编码最小放肿瘤(T) → 中间编码放癌旁(P) → 最大编码放正常组织(N)</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevPage()">上一页</button>
+                <button class="nav-btn" onclick="nextPage()">下一页</button>
+            </div>
+        </div>
+        
+        <!-- 第4页 -->
+        <div class="page" id="page4">
+            <h2 class="page-title">肺专病样本收集流程</h2>
+            <div class="page-content">
+                <div class="step-number">第四步</div>
+                <img src="https://i.postimg.cc/3NjSBpZ2/3.png" 
+                     alt="液氮罐存放示意图" 
+                     class="page-img">
+                <p class="page-text">
+                    样本装入贮存管后，到32房对面小房间该角落取钥匙，<br>
+                    然后到32房旁边通道出口外丢进液氮罐。
+                </p>
+            </div>
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevPage()">上一页</button>
+                <button class="nav-btn" onclick="nextPage()">下一页</button>
+            </div>
+        </div>
+        
+        <!-- 第5页 -->
+        <div class="page" id="page5">
+            <h2 class="page-title">肺专病样本收集流程</h2>
+            <div class="page-content">
+                <div class="step-number">第五步</div>
+                <img src="https://i.postimg.cc/J4ZDpxJf/5.png" 
+                     alt="文档登记示意图" 
+                     class="page-img">
+                <p class="page-text">
+                    <span class="highlight-blue">上台医生</span>下台后需将《生物样本同意书》放置32房对面小房间文档盒中，<br>
+                    并在车上登记表登记好信息。
+                </p>
+            </div>
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevPage()">上一页</button>
+                <button class="nav-btn" onclick="nextPage()">下一页</button>
+            </div>
+        </div>
+        
+        <!-- 第6页 -->
+        <div class="page" id="page6">
+            <h2 class="page-title">肺专病样本收集流程</h2>
+            <div class="page-content">
+                <div class="step-number">注意事项</div>
+                <div class="notes-container">
+                    <ol>
+                        <li>样本下来到放至液氮罐时间不超过30分钟</li>
+                        <li>每个管哪个编号放什么组织一定要一一对应，编号小的放肿瘤，编号最大的放正常组织</li>
+                        <li>每个患者术前一定要签署同意书并放置文件盒中</li>
+                        <li>操作过程有问题联系：<span class="highlight-orange">13286862440</span></li>
+                    </ol>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="nav-btn" onclick="prevPage()">上一页</button>
+                <button class="nav-btn" onclick="nextPage()" disabled>下一页</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        const totalPages = document.querySelectorAll('.page').length;
+        
+        // 显示总页数
+        document.getElementById('total-pages').textContent = totalPages;
+        
+        function showPage(pageNumber) {
+            // 隐藏所有页面
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // 显示指定页面
+            const targetPage = document.getElementById('page' + pageNumber);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                document.getElementById('current-page').textContent = pageNumber;
+                
+                // 更新按钮状态
+                updateButtonStates();
+            }
+        }
+        
+        function nextPage() {
+            if (currentPage < totalPages) {
+                currentPage++;
+                showPage(currentPage);
+            }
+        }
+        
+        function prevPage() {
+            if (currentPage > 1) {
+                currentPage--;
+                showPage(currentPage);
+            }
+        }
+        
+        function updateButtonStates() {
+            const prevButtons = document.querySelectorAll('.nav-btn:nth-child(1)');
+            const nextButtons = document.querySelectorAll('.nav-btn:nth-child(2)');
+            
+            prevButtons.forEach(btn => {
+                btn.disabled = currentPage === 1;
+            });
+            
+            nextButtons.forEach(btn => {
+                btn.disabled = currentPage === totalPages;
+            });
+        }
+        
+        // 添加键盘翻页支持
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                prevPage();
+            } else if (e.key === 'ArrowRight' || e.key === ' ') {
+                nextPage();
+            }
+        });
+        
+        // 初始化显示
+        updateButtonStates();
+    </script>
+</body>
+</html>
